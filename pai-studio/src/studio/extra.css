@@ -1,0 +1,21 @@
+/* ส่วนเสริมของ PAI STUDIO v2 (ความเร็ว / บันทึก / ดาวน์โหลด / ส่งออก 4K) */
+.form .chk{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.35;color:#d9d6ee;cursor:pointer;margin-top:4px}
+.form .chk input{width:18px;height:18px;flex:none;accent-color:#9150ff;margin:0}
+.speedgrid{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px}
+.speedgrid button{padding:9px 0;min-width:0}
+.speedends{display:flex;justify-content:space-between;margin-top:-4px}
+.choices button .sub{display:block;font-size:10px;opacity:.7;font-weight:400;margin-top:2px}
+.plist{display:flex;flex-direction:column;gap:7px;max-height:36vh;overflow:auto;padding:2px}
+.prow{display:flex;align-items:center;gap:10px;background:#1b1c28;border-radius:10px;padding:7px 8px;border:1px solid transparent}
+.prow.cur{border-color:#9150ff88}
+.prow>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.prow b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow small{font-size:11px;opacity:.65}
+.prow .pth{width:38px;height:52px;border-radius:6px;background:#2a2b3b center/cover;display:flex;align-items:center;justify-content:center;flex:none;color:#8c8aa8}
+.prow button{height:32px;padding:0 12px;border-radius:8px;font-size:12px;flex:none}
+.prow button.del{padding:0 8px;width:34px}
+.prow button.del svg{width:15px;height:15px}
+.dl{display:flex!important;align-items:center;justify-content:center;gap:8px}
+.dl svg{width:18px;height:18px}
+.mtools .mb.hot svg{color:#ffdf28}
+@media (min-width:861px){.savebtn{display:inline-flex}}

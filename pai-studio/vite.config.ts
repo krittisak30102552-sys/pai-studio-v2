@@ -8,8 +8,9 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// https://vite.dev/config/
+// GitHub Pages project site: https://<owner>.github.io/pai-studio-v2/
 export default defineConfig({
+  base: "/pai-studio-v2/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

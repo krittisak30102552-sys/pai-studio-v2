@@ -11,7 +11,7 @@ import { saveProject, listProjects, deleteProject, loadProject, newProjectId, re
 import { downloadHtml, downloadSource } from './download.js';
 import { IcGauge, IcSave, IcDownload, IcUnlink, IcFolder, IcCode, IcFile } from './extraIcons.js';
 import { makeOps, applySpeed, SPEED_PRESETS, fmtSpeed } from './ops.js';
-import { WordTimingEditor } from './wordTiming.jsx';
+import { WordTimingEditor, createWordTimings } from './wordTiming.jsx';
 function vp({ values: n }) {
   return F.jsx("svg", {
     viewBox: "0 0 1000 80",
@@ -494,7 +494,7 @@ function B4() {
         }))),
           J(void 0));
       }
-      (Gt({ ...e, cues: Pe, hidden: !1 }), Jt(0), Bt(Pe[0].start), A(""));
+      (Gt({ ...e, cues: Pe.map((cue) => ({ ...cue, wordTimings: createWordTimings(cue.text, cue.start, cue.end) })), hidden: !1 }), Jt(0), Bt(Pe[0].start), A(""));
     } catch (Pe) {
       Yt(em(Pe));
     } finally {

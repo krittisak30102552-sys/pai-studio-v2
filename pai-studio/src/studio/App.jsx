@@ -11,6 +11,7 @@ import { saveProject, listProjects, deleteProject, loadProject, newProjectId, re
 import { downloadHtml, downloadSource } from './download.js';
 import { IcGauge, IcSave, IcDownload, IcUnlink, IcFolder, IcCode, IcFile } from './extraIcons.js';
 import { makeOps, applySpeed, SPEED_PRESETS, fmtSpeed } from './ops.js';
+import { WordTimingEditor, createWordTimings } from './wordTiming.jsx';
 function vp({ values: n }) {
   return F.jsx("svg", {
     viewBox: "0 0 1000 80",
@@ -493,7 +494,7 @@ function B4() {
         }))),
           J(void 0));
       }
-      (Gt({ ...e, cues: Pe, hidden: !1 }), Jt(0), Bt(Pe[0].start), A(""));
+      (Gt({ ...e, cues: Pe.map((cue) => ({ ...cue, wordTimings: createWordTimings(cue.text, cue.start, cue.end) })), hidden: !1 }), Jt(0), Bt(Pe[0].start), A(""));
     } catch (Pe) {
       Yt(em(Pe));
     } finally {
@@ -1385,6 +1386,7 @@ function B4() {
                                   ),
                                 ),
                               }),
+                              F.jsx(WordTimingEditor, { cue: ce, onChange: (wordTimings) => de({ ...ce, wordTimings }), onSeek: Bt }),
                               F.jsx("small", { children: "ช่วงเวลาที่ทับกับคำอื่นจะแทนที่ช่วงเดิม" }),
                               F.jsx("button", { className: "primary", onClick: vn, children: "บันทึก" }),
                               _ === "แก้ไขคำบรรยาย" &&

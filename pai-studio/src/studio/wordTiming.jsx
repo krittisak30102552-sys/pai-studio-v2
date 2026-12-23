@@ -50,7 +50,9 @@ export function updateWordTiming(items, index, field, value, cueStart, cueEnd) {
   const following = next[index + 1];
   const lower = field === "start" ? Math.max(min, previous?.end ?? min) : Math.max(min, next[index].start);
   const upper = field === "start" ? Math.min(max, next[index].end) : Math.min(max, following?.start ?? max);
-  next[index][field] = Math.max(lower, Math.min(upper, Number(value)));
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return items;
+  next[index][field] = Math.max(lower, Math.min(upper, numeric));
   next[index].estimated = false;
   return next;
 }
@@ -60,6 +62,7 @@ export function WordTimingEditor({ cue, onChange, onSeek }) {
   const changed = words !== cue.wordTimings;
   const [selected, setSelected] = React.useState(0);
   React.useEffect(() => setSelected(0), [cue?.text, cue?.start, cue?.end]);
+  React.useEffect(() => { if (changed) onChange(words); }, [cue?.text, cue?.start, cue?.end]);
   const commit = (next) => onChange(next);
   const nudge = (index, field, amount) => {
     const item = words[index];

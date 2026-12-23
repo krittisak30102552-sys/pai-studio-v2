@@ -12,11 +12,11 @@ export function tokenizeCaptionWords(text) {
     try {
       const segmenter = new Intl.Segmenter("th", { granularity: "word" });
       return Array.from(segmenter.segment(value))
-        .filter((part) => part.isWordLike && /[\\p{L}\\p{N}]/u.test(part.segment))
+        .filter((part) => part.isWordLike && /[\p{L}\p{N}]/u.test(part.segment))
         .map((part) => part.segment);
     } catch {}
   }
-  return value.match(/[\\p{L}\\p{M}\\p{N}]+/gu) || [];
+  return value.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
 }
 
 export function createWordTimings(text, start, end) {

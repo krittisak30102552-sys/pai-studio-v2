@@ -184,8 +184,26 @@ export function jv(n, e, t) {
         ? ((n.fillStyle = "#100d1def"), n.beginPath(), n.roundRect(-h / 2 - 32, -e.size * 0.86, h + 64, e.size * 1.58, 26), n.fill())
         : ((n.shadowColor = "#0008"), (n.shadowBlur = 10), (n.shadowOffsetY = 9), n.strokeText(s, 0, 0), (n.shadowColor = "transparent")),
       (n.fillStyle = e.style === 1 ? "white" : e.color),
-      n.fillText(s, 0, 0),
-      e.style === 0 && s.startsWith("ผิวฉ่ำโกลว์") && ((n.textAlign = "left"), (n.fillStyle = "white"), n.fillText("ผิวฉ่ำ", -h / 2, 0)),
+      Array.isArray(i.wordTimings) && i.wordTimings.length && typeof Intl !== "undefined" && Intl.Segmenter
+        ? (() => {
+            const parts = Array.from(new Intl.Segmenter("th", { granularity: "word" }).segment(s));
+            const timed = i.wordTimings;
+            let wordIndex = 0;
+            let x = -h / 2;
+            n.textAlign = "left";
+            for (const part of parts) {
+              const width = n.measureText(part.segment).width;
+              const isWord = part.isWordLike && /[\\p{L}\\p{N}]/u.test(part.segment);
+              const timing = isWord ? timed[wordIndex++] : null;
+              const active = timing && t >= timing.start && t < timing.end;
+              n.fillStyle = active ? "#ffffff" : e.style === 1 ? "white" : e.color;
+              if (e.style !== 2) n.strokeText(part.segment, x, 0);
+              n.fillText(part.segment, x, 0);
+              x += width;
+            }
+          })()
+        : n.fillText(s, 0, 0),
+      e.style === 0 && s.startsWith("ผิวฉ่ำโกลว์") && !i.wordTimings?.length && ((n.textAlign = "left"), (n.fillStyle = "white"), n.fillText("ผิวฉ่ำ", -h / 2, 0)),
       n.restore());
   }
 }

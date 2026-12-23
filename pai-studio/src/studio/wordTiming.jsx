@@ -37,7 +37,7 @@ export function ensureWordTimings(cue) {
   const words = tokenizeCaptionWords(cue?.text);
   const matches =
     current.length === words.length &&
-    current.every((item, index) => item.text === words[index] && Number.isFinite(item.start) && Number.isFinite(item.end));
+    current.every((item, index) => item.text === words[index] && Number.isFinite(item.start) && Number.isFinite(item.end) && item.start >= cue.start - 0.001 && item.end <= cue.end + 0.001 && item.end > item.start);
   return matches ? current : createWordTimings(cue?.text, cue?.start, cue?.end);
 }
 
@@ -48,8 +48,8 @@ export function updateWordTiming(items, index, field, value, cueStart, cueEnd) {
   const max = cueEnd;
   const previous = next[index - 1];
   const following = next[index + 1];
-  const lower = field === "start" ? Math.max(min, previous?.end ?? min) : Math.max(min, next[index].start);
-  const upper = field === "start" ? Math.min(max, next[index].end) : Math.min(max, following?.start ?? max);
+  const lower = field === "start" ? Math.max(min, previous?.end ?? min) : Math.max(min, next[index].start + 0.01);
+  const upper = field === "start" ? Math.min(max, next[index].end - 0.01) : Math.min(max, following?.start ?? max);
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return items;
   next[index][field] = Math.max(lower, Math.min(upper, numeric));
@@ -70,6 +70,7 @@ export function WordTimingEditor({ cue, onChange, onSeek }) {
     commit(updateWordTiming(words, index, field, item[field] + amount, cue.start, cue.end));
   };
   return React.createElement("section", { className: "word-timing-editor" },
+    React.createElement("style", null, `.word-timing-editor{margin:12px 0;padding:12px;background:#171824;border:1px solid #38334c;border-radius:12px;display:flex;flex-direction:column;gap:8px}.word-timing-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.word-timing-editor>small{font-size:11px;line-height:1.5;color:#aaa6bd}.word-timing-note{color:#ffd27a!important}.word-timing-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.word-timing-row{display:grid;grid-template-columns:minmax(54px,1fr) minmax(76px,1fr) minmax(76px,1fr);gap:6px;align-items:center;padding:8px;background:#202131;border:1px solid #35354a;border-radius:9px}.word-timing-row.active{border-color:#a47bff;background:#29243a}.word-timing-row>b{grid-column:1/-1;font-size:13px}.word-timing-row label{display:flex;flex-direction:column;gap:3px;font-size:10px;color:#bcb8cc}.word-timing-row input{width:100%;min-width:0;box-sizing:border-box;padding:6px;border:1px solid #45445a;border-radius:6px;background:#11121b;color:#fff}.word-timing-nudge{grid-column:1/-1;display:flex;gap:6px}.word-timing-nudge button{flex:1;padding:6px;font-size:10px}.word-timing-head button{padding:7px 10px;font-size:11px}`),
     React.createElement("div", { className: "word-timing-head" },
       React.createElement("b", null, "แก้เวลาแยกแต่ละคำ"),
       React.createElement("button", {

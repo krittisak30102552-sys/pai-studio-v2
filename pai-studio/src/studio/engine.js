@@ -193,7 +193,7 @@ export function jv(n, e, t) {
             n.textAlign = "left";
             for (const part of parts) {
               const width = n.measureText(part.segment).width;
-              const isWord = part.isWordLike && /[\\p{L}\\p{N}]/u.test(part.segment);
+              const isWord = part.isWordLike && /[\p{L}\p{N}]/u.test(part.segment);
               const timing = isWord ? timed[wordIndex++] : null;
               const active = timing && t >= timing.start && t < timing.end;
               n.fillStyle = active ? "#ffffff" : e.style === 1 ? "white" : e.color;
